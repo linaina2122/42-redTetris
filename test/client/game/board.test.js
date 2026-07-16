@@ -27,7 +27,6 @@ describe('Board Game Logic (Pure Functions)', () => {
 
   it('isValidPosition should detect out of bounds', () => {
     const piece = TETROMINOES['T'].shape;
-    // T shape is 3x3
     expect(isValidPosition(emptyBoard, piece, -1, 0)).toBe(false); // Left out of bounds
     expect(isValidPosition(emptyBoard, piece, BOARD_WIDTH - 2, 0)).toBe(false); // Right out of bounds
     expect(isValidPosition(emptyBoard, piece, 0, BOARD_HEIGHT - 1)).toBe(false); // Bottom out of bounds

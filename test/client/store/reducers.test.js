@@ -51,7 +51,6 @@ describe('Redux Reducers', () => {
   });
 
   it('should handle SET_NEXT_PIECES', () => {
-    // Should pop first piece to currentPiece if current is null
     const action = setNextPieces([{ shape: 'I' }, { shape: 'J' }]);
     const state = rootReducer(undefined, action);
     expect(state.game.currentPiece.shape).toEqual(
@@ -71,10 +70,8 @@ describe('Redux Reducers', () => {
   });
 
   it('should handle ADD_SCORE', () => {
-    // 1 line = 100 points
     let state = rootReducer(undefined, addScore(1));
     expect(state.game.score).toBe(100);
-    // 4 lines = 800 points
     state = rootReducer(state, addScore(4));
     expect(state.game.score).toBe(900);
     expect(state.game.level).toBe(2); // 900 / 500 = 1 + 1 = 2

@@ -5,7 +5,6 @@ const Spectrum = () => {
   const players = useSelector((state) => state.room.players);
   const myId = useSelector((state) => state.player.socketId);
 
-  // Filter out self, only show opponents
   const opponents = players.filter((p) => p.id !== myId);
 
   return (

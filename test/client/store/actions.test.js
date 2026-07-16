@@ -26,7 +26,6 @@ describe('Thunk Actions', () => {
   });
 
   it('attemptMove locks piece if moving down is invalid', () => {
-    // Piece is at bottom
     const store = mockStore({
       game: {
         isPlaying: true,
@@ -39,9 +38,6 @@ describe('Thunk Actions', () => {
 
     store.dispatch(attemptMove(0, 1)); // Try move down
     const actions = store.getActions();
-    // 1st action: EMIT_UPDATE_SPECTRUM
-    // 2nd action: EMIT_REQUEST_PIECES (since nextPieces < 5)
-    // 3rd action: UPDATE_BOARD
     expect(actions.find(a => a.type === 'EMIT_UPDATE_SPECTRUM')).toBeTruthy();
     expect(actions.find(a => a.type === 'EMIT_REQUEST_PIECES')).toBeTruthy();
     expect(actions.find(a => a.type === 'UPDATE_BOARD')).toBeTruthy();
@@ -77,10 +73,8 @@ describe('Thunk Actions', () => {
 
     store.dispatch(attemptHardDrop());
     const actions = store.getActions();
-    // First action should be update board with y: 19
     expect(actions[0].type).toBe('UPDATE_BOARD');
     expect(actions[0].payload.currentPiece.y).toBe(19);
-    // Followed by lock piece actions
     expect(actions.find(a => a.type === 'EMIT_UPDATE_SPECTRUM')).toBeTruthy();
   });
 
@@ -102,7 +96,6 @@ describe('Thunk Actions', () => {
       const updateBoardAction = actions.find(a => a.type === 'UPDATE_BOARD');
       expect(updateBoardAction).toBeTruthy();
       expect(updateBoardAction.payload.currentPiece.y).toBe(15); // piece is at 15. floor moves to 17. piece size is 1x1, so no collision. 
-      // Let's just verify it didn't game over and the board has the lines.
       expect(updateBoardAction.payload.board[17][0]).toBe(-1);
       expect(updateBoardAction.payload.board[18][0]).toBe(-1);
       expect(updateBoardAction.payload.board[19][0]).toBe(-1);
@@ -119,7 +112,6 @@ describe('Thunk Actions', () => {
           nextPieces: []
         }
       });
-      // Place a block at the very top of the board
       store.getState().game.board[0][5] = 1;
 
       store.dispatch(applyPenalty(4));

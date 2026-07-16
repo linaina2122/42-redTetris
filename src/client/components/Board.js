@@ -6,9 +6,7 @@ const Board = () => {
   const board = useSelector((state) => state.game.board);
   const currentPiece = useSelector((state) => state.game.currentPiece);
 
-  // Combine board and current piece for rendering
   const renderBoard = () => {
-    // Deep copy board
     const displayBoard = board.map(row => [...row]);
 
     if (currentPiece) {

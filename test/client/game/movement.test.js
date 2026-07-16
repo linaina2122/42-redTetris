@@ -50,14 +50,12 @@ describe('Movement Game Logic (Pure Functions)', () => {
 
   it('rotatePiece should return original matrix if collision', () => {
     const piece = TETROMINOES['T'].shape;
-    // At x=-1, rotating would push it out of bounds on the left
     const rotated = rotatePiece(emptyBoard, piece, -1, 0);
     expect(rotated).toBe(piece); // Returns original reference
   });
 
   it('hardDrop should calculate the lowest valid Y', () => {
     const piece = TETROMINOES['O'].shape;
-    // O piece is 2x2. Board height 20. Bottom out of bounds is at y=19
     const dropY = hardDrop(emptyBoard, piece, 5, 0);
     expect(dropY).toBe(18); // Since piece is 2 tall, 18+2=20 (valid), 19+2=21 (invalid)
   });

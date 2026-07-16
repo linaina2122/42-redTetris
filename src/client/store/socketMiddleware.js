@@ -8,15 +8,12 @@ import {
   applyPenalty
 } from './actions';
 
-// Socket connection
 let socket = null;
 
 export const socketMiddleware = (store) => {
   return (next) => (action) => {
-    // Initialization or handling socket setup
     if (action.type === 'SOCKET_INIT') {
       const { name, room, gravityMode } = action.payload;
-      // Connect to same origin or specific port (for dev)
       socket = io(`http://${window.location.hostname}:3004`);
 
       store.dispatch({
@@ -57,7 +54,6 @@ export const socketMiddleware = (store) => {
       });
     }
 
-    // Outgoing actions
     if (socket) {
       if (action.type === 'EMIT_START_GAME') {
         socket.emit('start_game');

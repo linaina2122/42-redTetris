@@ -25,18 +25,17 @@ describe('Game Class', () => {
 
     game.addPlayer(player2);
     expect(game.players).toHaveLength(2);
-    expect(player2.isHost).toBe(false); // Second player should not be host
+    expect(player2.isHost).toBe(false);
   });
 
   it('removePlayer should remove player and reassign host if needed', () => {
-    game.addPlayer(player1); // p1 is host
+    game.addPlayer(player1);
     game.addPlayer(player2);
     
     const removed = game.removePlayer('s1');
     expect(removed).toBe(player1);
     expect(game.players).toHaveLength(1);
     
-    // player2 should now be host
     expect(player2.isHost).toBe(true);
   });
 
@@ -52,23 +51,19 @@ describe('Game Class', () => {
     
     game.startGame();
     expect(game.status).toBe('PLAYING');
-    expect(game.pieceSequence.length).toBe(7); // Initial bag
+    expect(game.pieceSequence.length).toBe(7); 
     expect(player1.spectrum).toEqual(Array.from(Array(20), () => new Array(10).fill(0)));
     expect(player1.gameOver).toBe(false);
   });
 
   it('getPieces should return identical pieces for same indices and generate more if needed', () => {
-    game.startGame(); // Generates 7 pieces
-    
-    // Player 1 requests first 5
+    game.startGame(); 
     const p1Pieces = game.getPieces(0, 5);
     expect(p1Pieces).toHaveLength(5);
     
-    // Player 2 requests first 5 (should be identical)
     const p2Pieces = game.getPieces(0, 5);
     expect(p1Pieces).toEqual(p2Pieces);
 
-    // Request pieces beyond the current generated bag
     const morePieces = game.getPieces(5, 5); // Needs indices 5-9 (10 total), currently has 7
     expect(morePieces).toHaveLength(5);
     expect(game.pieceSequence.length).toBeGreaterThanOrEqual(10);

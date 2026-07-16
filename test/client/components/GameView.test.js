@@ -41,7 +41,6 @@ describe('GameView Component', () => {
       </Provider>
     );
 
-    // Verify UI
     expect(screen.getByText('Room: room42')).toBeTruthy();
     expect(screen.getByText('Player: player1')).toBeTruthy();
     expect(screen.getByText('Score')).toBeTruthy();
@@ -50,7 +49,6 @@ describe('GameView Component', () => {
     expect(screen.getByText('1')).toBeTruthy();
     expect(screen.getByText('High: 100')).toBeTruthy();
     
-    // Verify actions
     const actions = store.getActions();
     expect(actions).toContainEqual({
       type: 'SOCKET_INIT',
@@ -120,8 +118,6 @@ describe('GameView Component', () => {
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift' })); // ignore
     });
 
-    // We can't easily check store actions for thunks if we don't mock them, 
-    // but the coverage will increase because the switch statement is hit.
   });
 
   it('redirects to / when params are missing', () => {

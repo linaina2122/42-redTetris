@@ -25,15 +25,12 @@ describe('Board Component', () => {
       </Provider>
     );
 
-    // Should have 200 cells
     const cells = container.querySelectorAll('.cell');
     expect(cells).toHaveLength(200);
 
-    // Verify existing block rendered correctly
     const color1 = container.querySelectorAll('.cell-1');
     expect(color1).toHaveLength(1);
 
-    // Verify current piece rendered correctly
     const color2 = container.querySelectorAll('.cell-2');
     expect(color2).toHaveLength(4);
   });

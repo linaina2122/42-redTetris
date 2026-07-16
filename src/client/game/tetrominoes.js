@@ -1,5 +1,3 @@
-// Standard tetrimino shapes using a 2D matrix representation
-// Numbers 1-7 represent colors. 0 is empty.
 
 export const TETROMINOES = {
   0: { shape: [[0]], color: '0, 0, 0' },

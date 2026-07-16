@@ -57,7 +57,6 @@ export const gameEnded = (players) => ({
   payload: players
 });
 
-// Thunks for movement
 export const attemptMove = (dx, dy) => (dispatch, getState) => {
   const state = getState().game;
   if (!state.isPlaying || state.isGameOver || !state.currentPiece) return;
@@ -67,7 +66,6 @@ export const attemptMove = (dx, dy) => (dispatch, getState) => {
   if (valid) {
     dispatch(updateBoard(state.board, { ...state.currentPiece, x, y }, state.nextPieces));
   } else if (dy > 0) {
-    // Attempted to move down but invalid, meaning it locked
     dispatch(lockCurrentPiece());
   }
 };
@@ -103,11 +101,9 @@ const lockCurrentPiece = () => (dispatch, getState) => {
     }
   }
 
-  // Calculate new spectrum and broadcast
   const newSpectrum = calculateSpectrum(newBoard);
   dispatch({ type: 'EMIT_UPDATE_SPECTRUM', payload: newSpectrum });
 
-  // Get next piece
   const nextPieces = [...state.nextPieces];
   const nextP = nextPieces.shift(); // Next piece shape
 
@@ -117,7 +113,6 @@ const lockCurrentPiece = () => (dispatch, getState) => {
 
   const newCurrentPiece = { shape: TETROMINOES[nextP.shape].shape, x: 3, y: 0 };
   
-  // Check game over
   const { isValidPosition } = require('../game/board');
   if (!isValidPosition(newBoard, newCurrentPiece.shape, newCurrentPiece.x, newCurrentPiece.y)) {
     dispatch(updateBoard(newBoard, null, nextPieces));
@@ -132,7 +127,6 @@ export const applyPenalty = (linesCount) => (dispatch, getState) => {
   const state = getState().game;
   if (!state.isPlaying || state.isGameOver) return;
 
-  // Check if penalty pushes blocks out of bounds (Game Over condition)
   let blocksPushedOut = false;
   for (let i = 0; i < linesCount; i++) {
     if (state.board[i] && state.board[i].some(cell => cell !== 0)) {
@@ -141,10 +135,8 @@ export const applyPenalty = (linesCount) => (dispatch, getState) => {
     }
   }
 
-  // Add penalty lines to board
   const newBoard = addPenaltyLines(state.board, linesCount);
   
-  // Adjust currentPiece if it intersects with the new board floor
   let newCurrentPiece = state.currentPiece;
   const { isValidPosition } = require('../game/board');
   if (newCurrentPiece) {
@@ -155,11 +147,9 @@ export const applyPenalty = (linesCount) => (dispatch, getState) => {
     newCurrentPiece = tempPiece;
   }
 
-  // Calculate new spectrum and broadcast
   const newSpectrum = calculateSpectrum(newBoard);
   dispatch({ type: 'EMIT_UPDATE_SPECTRUM', payload: newSpectrum });
 
-  // Check game over
   const isGameOverNow = blocksPushedOut || (newCurrentPiece && !isValidPosition(newBoard, newCurrentPiece.shape, newCurrentPiece.x, newCurrentPiece.y));
 
   if (isGameOverNow) {

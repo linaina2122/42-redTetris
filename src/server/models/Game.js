@@ -13,7 +13,6 @@ class Game {
     if (this.players.length === 0) {
       player.setHost(true);
     }
-    // If joining mid-game, mark as spectator/dead so they don't hold up checkEndGame
     if (this.status === 'PLAYING') {
       player.gameOver = true;
       player.isSpectator = true;
@@ -25,7 +24,6 @@ class Game {
     const index = this.players.findIndex(p => p.id === playerId);
     if (index !== -1) {
       const removedPlayer = this.players.splice(index, 1)[0];
-      // If host leaves and game has players, reassign host
       if (removedPlayer.isHost && this.players.length > 0) {
         this.players[0].setHost(true);
       }
@@ -49,7 +47,6 @@ class Game {
   }
 
   getPieces(startIndex, count) {
-    // If not enough pieces generated, generate more
     while (this.pieceSequence.length < startIndex + count) {
       this.pieceSequence = this.pieceSequence.concat(Piece.generateBag());
     }
@@ -59,7 +56,6 @@ class Game {
   checkEndGame() {
     if (this.status !== 'PLAYING') return false;
     
-    // In solo, game over if the player is game over
     if (this.players.length === 1) {
       if (this.players[0].gameOver) {
         this.status = 'FINISHED';
@@ -68,7 +64,6 @@ class Game {
       return false;
     }
 
-    // In multiplayer, game over if 1 or 0 players are still alive
     const alivePlayers = this.players.filter(p => !p.gameOver);
     if (alivePlayers.length <= 1) {
       this.status = 'FINISHED';

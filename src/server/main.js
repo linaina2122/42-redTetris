@@ -42,7 +42,6 @@ io.on('connection', (socket) => {
   });
 
   socket.on('start_game', () => {
-    // Find player's room
     let room = Array.from(socket.rooms).find(r => r !== socket.id);
     if (room && games.has(room)) {
       const game = games.get(room);
@@ -84,7 +83,6 @@ io.on('connection', (socket) => {
   socket.on('send_penalty', (lines) => {
     let room = Array.from(socket.rooms).find(r => r !== socket.id);
     if (room && games.has(room)) {
-      // Broadcast to everyone else in the room
       socket.to(room).emit('receive_penalty', lines);
     }
   });
@@ -104,7 +102,6 @@ io.on('connection', (socket) => {
         });
         
         if (isEnd) {
-          // Game has ended, broadcast the winner or end state
           io.to(room).emit('game_ended', {
             players: game.players
           });
@@ -123,7 +120,6 @@ io.on('connection', (socket) => {
         if (game.players.length === 0) {
           games.delete(room);
         } else {
-          // Handle endgame if a player disconnects during PLAYING
           if (game.status === 'PLAYING') {
             const isEnd = game.checkEndGame();
             if (isEnd) {

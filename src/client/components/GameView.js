@@ -45,7 +45,6 @@ const GameView = () => {
   const me = players.find(p => p.id === mySocketId);
   const isSpectator = me?.isSpectator;
 
-  // Handle URL parsing and socket init
   useEffect(() => {
     if (!urlRoom || !urlName) {
       navigate('/');
@@ -65,19 +64,16 @@ const GameView = () => {
     });
 
     return () => {
-      // Disconnect socket on unmount
       dispatch({ type: 'SOCKET_DISCONNECT' });
     };
   }, [urlRoom, urlName, dispatch, navigate, location.state]);
 
-  // Request initial pieces when playing starts and no current piece exists
   useEffect(() => {
     if (isPlaying && !currentPiece) {
       dispatch({ type: 'EMIT_REQUEST_PIECES', payload: { startIndex: 0, count: 5 } });
     }
   }, [isPlaying, currentPiece, dispatch]);
 
-  // Dynamic Gravity Loop
   let dropSpeed = null;
   if (isPlaying && !isGameOver) {
     if (gravityMode) {
@@ -93,7 +89,6 @@ const GameView = () => {
     }
   }, dropSpeed);
 
-  // Keybindings
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (!isPlaying || isGameOver || !currentPiece) return;

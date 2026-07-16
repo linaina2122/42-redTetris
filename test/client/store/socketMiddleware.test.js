@@ -1,6 +1,5 @@
 import { socketMiddleware } from '../../../src/client/store/socketMiddleware';
 
-// Mock socket.io-client
 jest.mock('socket.io-client', () => {
   return jest.fn(() => ({
     on: jest.fn(),
@@ -25,7 +24,6 @@ describe('socketMiddleware', () => {
     next = jest.fn();
     middleware = socketMiddleware(store);
     
-    // Call SOCKET_INIT to initialize the socket
     middleware(next)({
       type: 'SOCKET_INIT',
       payload: { room: 'r1', name: 'p1' }
@@ -37,7 +35,6 @@ describe('socketMiddleware', () => {
 
   it('initializes socket on SOCKET_INIT', () => {
     expect(io).toHaveBeenCalled();
-    // Simulate connect event
     const connectCb = socketInstance.on.mock.calls.find(call => call[0] === 'connect')[1];
     connectCb();
     expect(socketInstance.emit).toHaveBeenCalledWith('join_room', { room: 'r1', name: 'p1' });

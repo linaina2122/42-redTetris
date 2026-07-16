@@ -9,7 +9,6 @@ export const movePiece = (board, pieceMatrix, x, y, dx, dy) => {
   return { x, y, valid: false };
 };
 
-// Rotates a square matrix 90 degrees clockwise
 export const rotateMatrix = (matrix) => {
   const N = matrix.length;
   const newMatrix = Array.from({ length: N }, () => new Array(N).fill(0));
@@ -21,7 +20,6 @@ export const rotateMatrix = (matrix) => {
   return newMatrix;
 };
 
-// Rotates the piece. Standard simple rotation (no wall kicks for simplicity in this MVP).
 export const rotatePiece = (board, pieceMatrix, x, y) => {
   const rotated = rotateMatrix(pieceMatrix);
   if (isValidPosition(board, rotated, x, y)) {
