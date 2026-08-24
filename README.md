@@ -1,7 +1,7 @@
 # Red Tetris
 
 A real-time multiplayer Tetris game built from scratch using a modern Full-Stack Javascript stack.
-<img width="942" height="903" alt="Screenshot from 2026-08-25 00-00-26" src="https://github.com/user-attachments/assets/2d7135b2-593f-4b23-b484-2d2951c5cf1d" />
+<img width="919" height="682" alt="Screenshot from 2026-08-25 00-05-53" src="https://github.com/user-attachments/assets/bfad0221-9175-4861-8ed7-4b70cb1b56a0" />
 
 Red Tetris allows players to create rooms, join games, and battle it out in a Tetris deathmatch. When a player clears multiple lines at once, indestructible penalty lines are sent to their opponents' boards!
 
