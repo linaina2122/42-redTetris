@@ -4,7 +4,7 @@ A real-time multiplayer Tetris game built from scratch using a modern Full-Stack
 
 Red Tetris allows players to create rooms, join games, and battle it out in a Tetris deathmatch. When a player clears multiple lines at once, indestructible penalty lines are sent to their opponents' boards!
 
-## 🚀 Features
+##  Features
 
 *   **Real-time Multiplayer**: Join rooms via URL (`http://localhost:3004/<room>/<player_name>`) and instantly connect with other players via WebSockets.
 *   **Live Spectrums**: Watch miniature 20x10 grids representing your opponents' exact board states update in real-time.
@@ -15,7 +15,7 @@ Red Tetris allows players to create rooms, join games, and battle it out in a Te
 *   **Pure Functional Engine**: Game logic (rotations, piece generation, collision detection, and line clearing) is written as pure functions to ensure predictability and easy testing.
 *   **Robust Testing**: Comprehensive test suite achieving >90% coverage across statements, functions, and lines.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 *   **React (v18)** - Component-based UI rendering
@@ -29,7 +29,7 @@ Red Tetris allows players to create rooms, join games, and battle it out in a Te
 *   **Socket.IO** - WebSocket event handling and room state broadcasting
 *   **OOP Game Engine** - Stateful models (`Game`, `Player`, `Piece`) for backend room management
 
-## 📦 Installation & Setup
+##  Installation & Setup
 
 1. **Clone the repository and install dependencies:**
    ```bash
@@ -48,7 +48,7 @@ Red Tetris allows players to create rooms, join games, and battle it out in a Te
 
 4. Open your browser and navigate to `http://localhost:3004/` to join the Lobby.
 
-## 💻 Development
+##  Development
 
 If you'd like to run the project in development mode with Hot Module Replacement (HMR):
 
@@ -62,7 +62,7 @@ If you'd like to run the project in development mode with Hot Module Replacement
    npm run dev:client
    ```
 
-## 🧪 Testing
+##  Testing
 
 This project includes a comprehensive Jest test suite that tests both the React frontend (components, reducers, pure game functions) and the Node.js backend (models).
 
